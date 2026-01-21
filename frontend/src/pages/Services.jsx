@@ -1,14 +1,12 @@
+// ...existing code...
 import React from 'react'
 
 // Services Page
 const Services = () => {
   const services = [
-    { name: 'Hair Styling', desc: 'Expert cuts, coloring, and styling for all hair types', price: 'From $50' },
-    { name: 'Braiding', desc: 'Beautiful braids including box braids, cornrows, and more', price: 'From $80' },
-    { name: 'Nail Services', desc: 'Manicures, pedicures, nail art, and extensions', price: 'From $30' },
-    { name: 'Professional Makeup', desc: 'Bridal, special events, and everyday makeup', price: 'From $60' },
-    { name: 'Facial Treatments', desc: 'Deep cleansing, anti-aging, and rejuvenating facials', price: 'From $70' },
-    { name: 'Massage Therapy', desc: 'Relaxing and therapeutic massage treatments', price: 'From $65' }
+    { name: 'Hair Salon Services', desc: 'Expert cuts, coloring, styling and treatments for all hair types', price: 'From M100' },
+    { name: 'Nail Services', desc: 'Manicures, pedicures, nail art and professional nail care', price: 'From M150' },
+    { name: 'Barber Services', desc: 'Precision cuts, shaves and grooming services for men', price: 'From M80' }
   ];
   
   return (
@@ -42,3 +40,4 @@ const Services = () => {
 };
 
 export default Services
+// ...existing code...
