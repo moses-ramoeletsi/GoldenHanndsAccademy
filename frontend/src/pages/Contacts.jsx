@@ -62,7 +62,18 @@ const Contacts = () => {
                 <MapPin className="text-yellow-500 flex-shrink-0 mt-1" size={24} />
                 <div>
                   <h3 className="font-semibold text-lg mb-2">Visit Us</h3>
-                  <p className="text-gray-600">123 Beauty Boulevard<br />Maseru, Lesotho</p>
+                  <p className="text-gray-600">Ntate Mokoma Building<br />Qacha's Nek, Lesotho</p>
+                </div>
+                 <div className="mb-8 w-full h-64 lg:h-96 rounded-xl overflow-hidden shadow-sm border border-slate-100">
+                  <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d392.0879654487416!2d28.678540815726087!3d-30.113502643587395!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e1!3m2!1sen!2sls!4v1769061486201!5m2!1sen!2sls" 
+                    width="100%" 
+                    height="100%" 
+                    style={{ border: 0 }} 
+                    allowFullScreen="" 
+                    loading="lazy"
+                    title="AlphaPrinting Location"
+                  ></iframe>
                 </div>
               </div>
               
@@ -70,7 +81,7 @@ const Contacts = () => {
                 <Phone className="text-yellow-500 flex-shrink-0 mt-1" size={24} />
                 <div>
                   <h3 className="font-semibold text-lg mb-2">Call Us</h3>
-                  <p className="text-gray-600">+266 5555 1234</p>
+                  <p className="text-gray-600">+266 68319200</p>
                 </div>
               </div>
               
