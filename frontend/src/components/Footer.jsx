@@ -1,6 +1,9 @@
+// ...existing code...
 import React from 'react'
 
-const Footer = () => {
+const Footer = ({ currentPage, setCurrentPage }) => {
+    const pages = ['Home', 'About', 'Services', 'Courses', 'Gallery', 'Contact'];
+  
   return (
     <footer className="bg-black text-white pt-12 pb-6">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -15,10 +18,38 @@ const Footer = () => {
           <div>
             <h4 className="font-semibold mb-4">Quick Links</h4>
             <ul className="space-y-2 text-gray-400">
-              <li><a href="#" className="hover:text-yellow-500">About Us</a></li>
-              <li><a href="#" className="hover:text-yellow-500">Services</a></li>
-              <li><a href="#" className="hover:text-yellow-500">Courses</a></li>
-              <li><a href="#" className="hover:text-yellow-500">Gallery</a></li>
+              <li>
+                <button
+                  onClick={() => setCurrentPage('About')}
+                  className={`text-left w-full hover:text-yellow-500 ${currentPage === 'About' ? 'text-yellow-500' : ''}`}
+                >
+                  About Us
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => setCurrentPage('Services')}
+                  className={`text-left w-full hover:text-yellow-500 ${currentPage === 'Services' ? 'text-yellow-500' : ''}`}
+                >
+                  Services
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => setCurrentPage('Courses')}
+                  className={`text-left w-full hover:text-yellow-500 ${currentPage === 'Courses' ? 'text-yellow-500' : ''}`}
+                >
+                  Courses
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => setCurrentPage('Gallery')}
+                  className={`text-left w-full hover:text-yellow-500 ${currentPage === 'Gallery' ? 'text-yellow-500' : ''}`}
+                >
+                  Gallery
+                </button>
+              </li>
             </ul>
           </div>
           
@@ -52,3 +83,4 @@ const Footer = () => {
 
 
 export default Footer
+// ...existing code...

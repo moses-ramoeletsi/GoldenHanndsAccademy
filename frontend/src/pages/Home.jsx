@@ -37,8 +37,8 @@ const Home = ({ setCurrentPage }) => {
       <section className="py-20 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-4xl font-bold text-center mb-16">Featured Services</h2>
-          <div className="grid md:grid-cols-3 gap-8">
-            {['Hair Styling', 'Professional Makeup', 'Nail Artistry'].map((service, idx) => (
+          <div className="grid md:grid-cols-2 gap-8">
+            {['Hair Styling', 'Nail Artistry'].map((service, idx) => (
               <div key={idx} className="bg-white rounded-lg overflow-hidden shadow-lg hover:shadow-2xl transition transform hover:scale-105">
                 <div className="h-48 bg-gradient-to-br from-yellow-500 to-yellow-600"></div>
                 <div className="p-6">
@@ -54,7 +54,7 @@ const Home = ({ setCurrentPage }) => {
         </div>
       </section>
       
-      <section className="py-20 bg-black text-white">
+      {/* <section className="py-20 bg-black text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-4xl font-bold text-center mb-16">What Our Clients Say</h2>
           <div className="grid md:grid-cols-3 gap-8">
@@ -71,7 +71,7 @@ const Home = ({ setCurrentPage }) => {
             ))}
           </div>
         </div>
-      </section>
+      </section> */}
     </div>
   );
 };

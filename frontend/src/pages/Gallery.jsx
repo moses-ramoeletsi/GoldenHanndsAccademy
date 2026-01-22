@@ -2,7 +2,7 @@ import React from 'react'
 
 // Gallery Page
 const Gallery = () => {
-  const categories = ['Hair Styling', 'Nails', 'Makeup', 'Training'];
+  const categories = ['Hair Styling', 'Nails'];
   
   return (
     <div className="pt-32 pb-20 bg-gray-50">
@@ -12,8 +12,8 @@ const Gallery = () => {
           Explore our stunning work and see the transformations we create every day.
         </p>
         
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-          {[...Array(12)].map((_, idx) => (
+        <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-2 gap-4">
+          {[...Array(2)].map((_, idx) => (
             <div key={idx} className="aspect-square bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-lg hover:scale-105 transition cursor-pointer shadow-lg">
               <div className="w-full h-full flex items-center justify-center text-white font-semibold">
                 {categories[idx % categories.length]}

@@ -1,7 +1,6 @@
-// ...existing code...
+
 import React from 'react'
 
-// Services Page
 const Services = () => {
   const services = [
     { name: 'Hair Salon Services', desc: 'Expert cuts, coloring, styling and treatments for all hair types', price: 'From M100' },
