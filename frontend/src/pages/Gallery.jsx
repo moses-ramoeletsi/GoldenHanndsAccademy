@@ -92,7 +92,7 @@ const Gallery = () => {
                 onClick={() => setSelectedImage(item)}
               >
                 <img 
-                  src={`${API_BASE_URL}${item.image}`} 
+                  src={item.image} 
                   alt={item.title} 
                   className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                   onError={(e) => { e.target.src = 'https://via.placeholder.com/600x600?text=Image+Not+Found'; }}
@@ -128,7 +128,7 @@ const Gallery = () => {
           {/* Image and Details */}
           <div className="max-w-4xl w-full relative" onClick={(e) => e.stopPropagation()}>
             <img 
-              src={`${API_BASE_URL}${selectedImage.image}`} 
+              src={selectedImage.image} 
               alt={selectedImage.title} 
               className="w-full max-h-[80vh] object-contain rounded-lg shadow-2xl mx-auto"
             />
