@@ -103,7 +103,7 @@ const Contacts = () => {
                 <Mail className="text-yellow-500 flex-shrink-0 mt-1" size={24} />
                 <div>
                   <h3 className="font-semibold text-lg mb-2">Email Us</h3>
-                  <p className="text-gray-600">info@goldenhandsacademy.com</p>
+                  <p className="text-gray-600">goldenhandsgnk@gmail.com</p>
                 </div>
               </div>
             </div>

@@ -67,7 +67,7 @@ const Footer = ({ currentPage, setCurrentPage }) => {
             <h4 className="font-semibold mb-4">Contact</h4>
             <ul className="space-y-2 text-gray-400">
               <li>+266 68319200</li>
-              <li>info@goldenhandsacademy.com</li>
+              <li>goldenhandsgnk@gmail.com</li>
               <li>Ntate Mokoma Building, Qacha's Nek</li>
             </ul>
           </div>
@@ -80,7 +80,6 @@ const Footer = ({ currentPage, setCurrentPage }) => {
     </footer>
   );
 };
-
 
 export default Footer
 // ...existing code...
