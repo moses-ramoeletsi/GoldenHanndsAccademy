@@ -30,37 +30,55 @@ const Register = () => {
     'Nail Technology'
   ];
 
-  const handleSubmit = async (e) => {
-    e.preventDefault(); // Prevent default form submission reload
+    const handleSubmit = async (e) => {
+    e.preventDefault();
     
-    const requiredFields = ['firstName', 'lastName', 'email', 'address', 'contact', 'program', 'nextOfKinName', 'nextOfKinContact'];
-    const isValid = requiredFields.every(field => formData[field].trim() !== '');
-    
-    if (!isValid) {
-      toast.error('Please fill in all required fields.');
+    // 1. Check for empty required fields
+    if (!formData.firstName.trim() || !formData.lastName.trim() || !formData.email.trim() || 
+        !formData.contact.trim() || !formData.address.trim() || !formData.program || 
+        !formData.nextOfKinName.trim() || !formData.nextOfKinContact.trim()) {
+      toast.error("Please fill in all required fields.");
+      return;
+    }
+
+    // 2. Validate Email Format
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(formData.email)) {
+      toast.error("Please enter a valid email address.");
+      return;
+    }
+
+    // 3. Validate Lesotho Phone Format (Contact)
+    // Allows: 51234567, +266 5123 4567, 26651234567, 6123 4567
+    const lesothoPhoneRegex = /^(?:\+266|266)?\s*[256]\d{3}\s*\d{4}$/;
+    if (!lesothoPhoneRegex.test(formData.contact)) {
+      toast.error("Please enter a valid Lesotho phone number (e.g., 5XXX XXXX or +266 5XXX XXXX).");
+      return;
+    }
+
+    // 4. Validate Lesotho Phone Format (Next of Kin)
+    if (!lesothoPhoneRegex.test(formData.nextOfKinContact)) {
+      toast.error("Please enter a valid Lesotho phone number for Next of Kin.");
       return;
     }
 
     setIsSubmitting(true);
 
     try {
-      // ✅ Map form fields to match the exact backend schema field names
       const payload = {
-        firstName: formData.firstName,
-        lastName: formData.lastName,
-        email: formData.email,
-        contacts: formData.contact,               // Backend expects 'contacts'
-        address: formData.address,
+        firstName: formData.firstName.trim(),
+        lastName: formData.lastName.trim(),
+        email: formData.email.trim().toLowerCase(),
+        contacts: formData.contact.replace(/\s+/g, ''), // Remove spaces for backend
+        address: formData.address.trim(),
         program: formData.program,
-        nextOfKinName: formData.nextOfKinName,
-        nextOfKinContacts: formData.nextOfKinContact // Backend expects 'nextOfKinContacts'
+        nextOfKinName: formData.nextOfKinName.trim(),
+        nextOfKinContacts: formData.nextOfKinContact.replace(/\s+/g, '')
       };
 
       const response = await fetch(`${API_BASE_URL}/api/users`, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       });
 
@@ -68,23 +86,10 @@ const Register = () => {
 
       if (response.ok && data.success) {
         toast.success('Registration submitted successfully! We will contact you soon.');
-        
-        // Reset form
-        setFormData({
-          firstName: '',
-          lastName: '',
-          email: '',
-          address: '',
-          contact: '',
-          program: '',
-          nextOfKinName: '',
-          nextOfKinContact: ''
-        });
-        
-        // Optional: Scroll to top after successful registration
+        localStorage.setItem('gh_last_booking_email', formData.email);
+        setFormData({ firstName: '', lastName: '', email: '', address: '', contact: '', program: '', nextOfKinName: '', nextOfKinContact: '' });
         window.scrollTo({ top: 0, behavior: 'smooth' });
       } else {
-        // Handle specific backend errors (like duplicate email)
         toast.error(data.message || 'Registration failed. Please try again.');
       }
     } catch (error) {

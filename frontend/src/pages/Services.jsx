@@ -58,8 +58,7 @@ const Services = () => {
     const today = new Date().toISOString().split('T')[0];
     setFormData({ name: '', email: '', phone: '', date: today, time: '', notes: '' });
   };
-
-  const handleSubmit = async (e) => {
+ const handleSubmit = async (e) => {
     e.preventDefault();
     if (!formData.name || !formData.email || !formData.phone || !formData.date || !formData.time) {
       toast.error("Please fill in all required fields and select a time");
