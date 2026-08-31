@@ -5,7 +5,7 @@ import { Menu, X } from 'lucide-react';
 const Navbar = ({ currentPage, setCurrentPage }) => {
   const [isOpen, setIsOpen] = useState(false);
   
-  const pages = ['Home', 'About', 'Services', 'Courses', 'Gallery', 'Contact'];
+  const pages = ['Home', 'About', 'Services', 'Courses', 'Gallery', 'Contact', 'TrackBookings'];
   
   return (
     <nav className="bg-black text-white fixed w-full z-50 shadow-lg">

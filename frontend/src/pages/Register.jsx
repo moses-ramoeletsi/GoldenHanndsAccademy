@@ -1,4 +1,10 @@
-import React,{useState} from 'react'
+import React, { useState } from 'react';
+import toast from 'react-hot-toast';
+
+// Match the API URL from your admin store
+const API_BASE_URL = import.meta.env.PROD
+  ? "https://golden-hands-admin-server.vercel.app"
+  : "http://localhost:5000";
 
 const Register = () => {
   const [formData, setFormData] = useState({
@@ -11,43 +17,97 @@ const Register = () => {
     nextOfKinName: '',
     nextOfKinContact: ''
   });
+  
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
+  // ✅ Updated to exactly match the backend enum validation
   const programs = [
-    'Certificate in Hair Care and Styling',
+    'Hair Care and Styling',
     'Nail Technology'
   ];
 
-  const handleSubmit = () => {
-    const requiredFields = ['firstName', 'lastName', 'email', 'address', 'contact', 'program', 'nextOfKinName', 'nextOfKinContact'];
-    const isValid = requiredFields.every(field => formData[field]);
+  const handleSubmit = async (e) => {
+    e.preventDefault(); // Prevent default form submission reload
     
-    if (isValid) {
-      alert('Registration submitted successfully! We will contact you soon with further details.');
-      setFormData({
-        firstName: '',
-        lastName: '',
-        email: '',
-        address: '',
-        contact: '',
-        program: '',
-        nextOfKinName: '',
-        nextOfKinContact: ''
+    const requiredFields = ['firstName', 'lastName', 'email', 'address', 'contact', 'program', 'nextOfKinName', 'nextOfKinContact'];
+    const isValid = requiredFields.every(field => formData[field].trim() !== '');
+    
+    if (!isValid) {
+      toast.error('Please fill in all required fields.');
+      return;
+    }
+
+    setIsSubmitting(true);
+
+    try {
+      // ✅ Map form fields to match the exact backend schema field names
+      const payload = {
+        firstName: formData.firstName,
+        lastName: formData.lastName,
+        email: formData.email,
+        contacts: formData.contact,               // Backend expects 'contacts'
+        address: formData.address,
+        program: formData.program,
+        nextOfKinName: formData.nextOfKinName,
+        nextOfKinContacts: formData.nextOfKinContact // Backend expects 'nextOfKinContacts'
+      };
+
+      const response = await fetch(`${API_BASE_URL}/api/users`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(payload),
       });
-    } else {
-      alert('Please fill in all required fields.');
+
+      const data = await response.json();
+
+      if (response.ok && data.success) {
+        toast.success('Registration submitted successfully! We will contact you soon.');
+        
+        // Reset form
+        setFormData({
+          firstName: '',
+          lastName: '',
+          email: '',
+          address: '',
+          contact: '',
+          program: '',
+          nextOfKinName: '',
+          nextOfKinContact: ''
+        });
+        
+        // Optional: Scroll to top after successful registration
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        // Handle specific backend errors (like duplicate email)
+        toast.error(data.message || 'Registration failed. Please try again.');
+      }
+    } catch (error) {
+      console.error('Registration error:', error);
+      toast.error('Network error. Please check your connection and try again.');
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({ ...prev, [name]: value }));
+  };
+
   return (
-    <div className="pt-32 pb-20 bg-gray-50">
+    <div className="pt-32 pb-20 bg-gray-50 min-h-screen">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h1 className="text-5xl font-bold text-center mb-6">Student <span className="text-yellow-500">Registration</span></h1>
+        <h1 className="text-4xl md:text-5xl font-bold text-center mb-6">
+          Student <span className="text-yellow-500">Registration</span>
+        </h1>
         <p className="text-xl text-gray-600 text-center mb-12">
           Start your journey to becoming a beauty professional. Complete the form below to register for your chosen program.
         </p>
 
-        <div className="bg-white rounded-lg shadow-xl p-8 md:p-12">
-          <div className="space-y-8">
+        <div className="bg-white rounded-xl shadow-xl p-6 md:p-12">
+          <form onSubmit={handleSubmit} className="space-y-8">
             {/* Personal Information */}
             <div>
               <h2 className="text-2xl font-semibold mb-6 text-gray-800 border-b-2 border-yellow-500 pb-2">Personal Information</h2>
@@ -56,20 +116,24 @@ const Register = () => {
                   <label className="block text-sm font-semibold mb-2 text-gray-700">First Name *</label>
                   <input
                     type="text"
+                    name="firstName"
                     value={formData.firstName}
-                    onChange={(e) => setFormData({...formData, firstName: e.target.value})}
-                    className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-yellow-500 focus:outline-none"
+                    onChange={handleChange}
+                    className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-yellow-500 focus:outline-none transition"
                     placeholder="Enter your first name"
+                    required
                   />
                 </div>
                 <div>
                   <label className="block text-sm font-semibold mb-2 text-gray-700">Last Name *</label>
                   <input
                     type="text"
+                    name="lastName"
                     value={formData.lastName}
-                    onChange={(e) => setFormData({...formData, lastName: e.target.value})}
-                    className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-yellow-500 focus:outline-none"
+                    onChange={handleChange}
+                    className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-yellow-500 focus:outline-none transition"
                     placeholder="Enter your last name"
+                    required
                   />
                 </div>
               </div>
@@ -79,20 +143,24 @@ const Register = () => {
                   <label className="block text-sm font-semibold mb-2 text-gray-700">Email Address *</label>
                   <input
                     type="email"
+                    name="email"
                     value={formData.email}
-                    onChange={(e) => setFormData({...formData, email: e.target.value})}
-                    className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-yellow-500 focus:outline-none"
+                    onChange={handleChange}
+                    className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-yellow-500 focus:outline-none transition"
                     placeholder="your.email@example.com"
+                    required
                   />
                 </div>
                 <div>
                   <label className="block text-sm font-semibold mb-2 text-gray-700">Contact Number *</label>
                   <input
                     type="tel"
+                    name="contact"
                     value={formData.contact}
-                    onChange={(e) => setFormData({...formData, contact: e.target.value})}
-                    className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-yellow-500 focus:outline-none"
+                    onChange={handleChange}
+                    className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-yellow-500 focus:outline-none transition"
                     placeholder="+266 5555 1234"
+                    required
                   />
                 </div>
               </div>
@@ -100,11 +168,13 @@ const Register = () => {
               <div className="mt-6">
                 <label className="block text-sm font-semibold mb-2 text-gray-700">Physical Address *</label>
                 <textarea
+                  name="address"
                   value={formData.address}
-                  onChange={(e) => setFormData({...formData, address: e.target.value})}
+                  onChange={handleChange}
                   rows="3"
-                  className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-yellow-500 focus:outline-none"
+                  className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-yellow-500 focus:outline-none transition"
                   placeholder="Enter your complete address"
+                  required
                 ></textarea>
               </div>
             </div>
@@ -115,9 +185,11 @@ const Register = () => {
               <div>
                 <label className="block text-sm font-semibold mb-2 text-gray-700">Choose Your Program *</label>
                 <select
+                  name="program"
                   value={formData.program}
-                  onChange={(e) => setFormData({...formData, program: e.target.value})}
-                  className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-yellow-500 focus:outline-none bg-white"
+                  onChange={handleChange}
+                  className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-yellow-500 focus:outline-none bg-white transition"
+                  required
                 >
                   <option value="">Select a program</option>
                   {programs.map((program, idx) => (
@@ -135,20 +207,24 @@ const Register = () => {
                   <label className="block text-sm font-semibold mb-2 text-gray-700">Next of Kin Name *</label>
                   <input
                     type="text"
+                    name="nextOfKinName"
                     value={formData.nextOfKinName}
-                    onChange={(e) => setFormData({...formData, nextOfKinName: e.target.value})}
-                    className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-yellow-500 focus:outline-none"
+                    onChange={handleChange}
+                    className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-yellow-500 focus:outline-none transition"
                     placeholder="Full name"
+                    required
                   />
                 </div>
                 <div>
                   <label className="block text-sm font-semibold mb-2 text-gray-700">Next of Kin Contact *</label>
                   <input
                     type="tel"
+                    name="nextOfKinContact"
                     value={formData.nextOfKinContact}
-                    onChange={(e) => setFormData({...formData, nextOfKinContact: e.target.value})}
-                    className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-yellow-500 focus:outline-none"
+                    onChange={handleChange}
+                    className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-yellow-500 focus:outline-none transition"
                     placeholder="+266 5555 1234"
+                    required
                   />
                 </div>
               </div>
@@ -157,19 +233,30 @@ const Register = () => {
             {/* Submit Button */}
             <div className="pt-6">
               <button 
-                onClick={handleSubmit}
-                className="w-full bg-yellow-500 text-black px-8 py-4 rounded-full font-bold text-lg hover:bg-yellow-400 transition transform hover:scale-105 shadow-lg"
+                type="submit"
+                disabled={isSubmitting}
+                className="w-full bg-yellow-500 text-black px-8 py-4 rounded-full font-bold text-lg hover:bg-yellow-400 transition transform hover:scale-[1.02] disabled:opacity-70 disabled:cursor-not-allowed disabled:transform-none shadow-lg flex items-center justify-center gap-2"
               >
-                Submit Registration
+                {isSubmitting ? (
+                  <>
+                    <svg className="animate-spin h-5 w-5 text-black" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                    Processing...
+                  </>
+                ) : (
+                  'Submit Registration'
+                )}
               </button>
               <p className="text-center text-sm text-gray-500 mt-4">
                 * All fields are required
               </p>
             </div>
-          </div>
+          </form>
         </div>
 
-        <div className="mt-12 bg-black text-white rounded-lg p-8 text-center">
+        <div className="mt-12 bg-gray-900 text-white rounded-xl p-8 text-center shadow-lg">
           <h3 className="text-2xl font-bold mb-4">Need Help?</h3>
           <p className="text-gray-300 mb-4">Have questions about our programs or the registration process?</p>
           <p className="text-yellow-500 font-semibold">Call us at +266 5555 1234 or email info@goldenhandsacademy.com</p>
@@ -179,4 +266,4 @@ const Register = () => {
   );
 };
 
-export default Register
+export default Register;

@@ -139,7 +139,7 @@ const Gallery = () => {
               <h3 className="text-white text-2xl font-bold mt-1">{selectedImage.title}</h3>
             </div>
           </div>
-        </div>
+        </div> 
       )}
     </div>
   );

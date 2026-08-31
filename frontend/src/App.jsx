@@ -9,6 +9,7 @@ import Gallery from './pages/Gallery'
 import Contact from './pages/Contacts'
 import './App.css'
 import Register from './pages/Register'
+import TrackBookings from './pages/TrackBookings'
 
 function App(){
  const [currentPage, setCurrentPage] = useState('Home');
@@ -21,6 +22,7 @@ function App(){
       case 'Courses': return <Courses />;
       case 'Gallery': return <Gallery />;
       case 'Contact': return <Contact />;
+      case 'TrackBookings': return <TrackBookings />;
       case 'Register': return <Register />;
       
       default: return <Home setCurrentPage={setCurrentPage} />;
