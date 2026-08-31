@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import toast from 'react-hot-toast';
+import { useSearchParams } from 'react-router-dom';
 
 // Match the API URL from your admin store
 const API_BASE_URL = import.meta.env.PROD
@@ -7,16 +8,19 @@ const API_BASE_URL = import.meta.env.PROD
   : "http://localhost:5000";
 
 const Register = () => {
+   const [searchParams] = useSearchParams();
+
   const [formData, setFormData] = useState({
     firstName: '',
     lastName: '',
     email: '',
     address: '',
     contact: '',
-    program: '',
+    program: searchParams.get('course') || '', 
     nextOfKinName: '',
     nextOfKinContact: ''
   });
+  
   
   const [isSubmitting, setIsSubmitting] = useState(false);
 
