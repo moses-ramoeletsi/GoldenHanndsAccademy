@@ -122,7 +122,7 @@ const Register = () => {
               <h2 className="text-2xl font-semibold mb-6 text-gray-800 border-b-2 border-yellow-500 pb-2">Personal Information</h2>
               <div className="grid md:grid-cols-2 gap-6">
                 <div>
-                  <label className="block text-sm font-semibold mb-2 text-gray-700">First Name *</label>
+                  <label className="block text-sm font-semibold mb-2 text-gray-700">First Name <span className="text-red-500">*</span></label>
                   <input
                     type="text"
                     name="firstName"
@@ -134,7 +134,7 @@ const Register = () => {
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-semibold mb-2 text-gray-700">Last Name *</label>
+                  <label className="block text-sm font-semibold mb-2 text-gray-700">Last Name <span className="text-red-500">*</span></label>
                   <input
                     type="text"
                     name="lastName"
@@ -149,7 +149,7 @@ const Register = () => {
 
               <div className="grid md:grid-cols-2 gap-6 mt-6">
                 <div>
-                  <label className="block text-sm font-semibold mb-2 text-gray-700">Email Address *</label>
+                  <label className="block text-sm font-semibold mb-2 text-gray-700">Email Address <span className="text-red-500">*</span></label>
                   <input
                     type="email"
                     name="email"
@@ -161,7 +161,7 @@ const Register = () => {
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-semibold mb-2 text-gray-700">Contact Number *</label>
+                  <label className="block text-sm font-semibold mb-2 text-gray-700">Contact Number <span className="text-red-500">*</span></label>
                   <input
                     type="tel"
                     name="contact"
@@ -175,7 +175,7 @@ const Register = () => {
               </div>
 
               <div className="mt-6">
-                <label className="block text-sm font-semibold mb-2 text-gray-700">Physical Address *</label>
+                <label className="block text-sm font-semibold mb-2 text-gray-700">Physical Address <span className="text-red-500">*</span></label>
                 <textarea
                   name="address"
                   value={formData.address}
@@ -192,7 +192,7 @@ const Register = () => {
             <div>
               <h2 className="text-2xl font-semibold mb-6 text-gray-800 border-b-2 border-yellow-500 pb-2">Program Selection</h2>
               <div>
-                <label className="block text-sm font-semibold mb-2 text-gray-700">Choose Your Program *</label>
+                <label className="block text-sm font-semibold mb-2 text-gray-700">Choose Your Program <span className="text-red-500">*</span></label>
                 <select
                   name="program"
                   value={formData.program}
@@ -213,7 +213,7 @@ const Register = () => {
               <h2 className="text-2xl font-semibold mb-6 text-gray-800 border-b-2 border-yellow-500 pb-2">Next of Kin Details</h2>
               <div className="grid md:grid-cols-2 gap-6">
                 <div>
-                  <label className="block text-sm font-semibold mb-2 text-gray-700">Next of Kin Name *</label>
+                  <label className="block text-sm font-semibold mb-2 text-gray-700">Next of Kin Name <span className="text-red-500">*</span></label>
                   <input
                     type="text"
                     name="nextOfKinName"
@@ -225,7 +225,7 @@ const Register = () => {
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-semibold mb-2 text-gray-700">Next of Kin Contact *</label>
+                  <label className="block text-sm font-semibold mb-2 text-gray-700">Next of Kin Contact <span className="text-red-500">*</span></label>
                   <input
                     type="tel"
                     name="nextOfKinContact"
@@ -268,7 +268,7 @@ const Register = () => {
         <div className="mt-12 bg-gray-900 text-white rounded-xl p-8 text-center shadow-lg">
           <h3 className="text-2xl font-bold mb-4">Need Help?</h3>
           <p className="text-gray-300 mb-4">Have questions about our programs or the registration process?</p>
-          <p className="text-yellow-500 font-semibold">Call us at +266 5555 1234 or email info@goldenhandsacademy.com</p>
+          <p className="text-yellow-500 font-semibold">Call us at +266 68319200 or email goldenhandsgnk@gmail.com</p>
         </div>
       </div>
     </div>

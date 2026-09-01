@@ -1,15 +1,14 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
+import logo from '../assets/images/GHA.png'; // ✅ Import your logo
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const location = useLocation();
 
-  // Helper function to check if the current path matches the link
   const isActive = (path) => location.pathname === path;
 
-  // Define pages with their corresponding routes
   const navLinks = [
     { name: 'Home', path: '/' },
     { name: 'About', path: '/about' },
@@ -25,11 +24,19 @@ const Navbar = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-20">
           
-          {/* Logo */}
-          <Link to="/" className="flex items-center group">
-            <h1 className="text-2xl font-bold group-hover:opacity-90 transition">
-              <span className="text-yellow-500">Golden Hands</span> Academy
-            </h1>
+          {/* ✅ LOGO WITH IMAGE */}
+          <Link to="/" className="flex items-center gap-3 group">
+            <img 
+              src={logo} 
+              alt="Golden Hands Academy" 
+              className="h-12 w-auto object-contain group-hover:scale-105 transition-transform duration-300"
+            />
+            <div className="hidden sm:block">
+              <h1 className="text-xl lg:text-2xl font-bold leading-tight">
+                <span className="text-yellow-500">Golden Hands</span>
+                <span className="text-white"> Academy</span>
+              </h1>
+            </div>
           </Link>
           
           {/* Desktop Menu */}
@@ -46,7 +53,6 @@ const Navbar = () => {
               </Link>
             ))}
             
-            {/* Register Button */}
             <Link
               to="/register"
               className="bg-yellow-500 text-black px-6 py-2 rounded-full font-semibold hover:bg-yellow-400 transition transform hover:scale-105"
@@ -68,13 +74,13 @@ const Navbar = () => {
       
       {/* Mobile Menu Dropdown */}
       {isOpen && (
-        <div className="md:hidden bg-gray-900 border-t border-gray-800 animate-in slide-in-from-top-2 duration-200">
+        <div className="md:hidden bg-gray-900 border-t border-gray-800">
           <div className="px-4 py-4 space-y-2">
             {navLinks.map((link) => (
               <Link
                 key={link.name}
                 to={link.path}
-                onClick={() => setIsOpen(false)} // Close menu on click
+                onClick={() => setIsOpen(false)}
                 className={`block w-full text-left px-4 py-3 rounded-lg font-medium transition ${
                   isActive(link.path) 
                     ? 'bg-gray-800 text-yellow-500' 
@@ -85,10 +91,9 @@ const Navbar = () => {
               </Link>
             ))}
             
-            {/* Mobile Register Button */}
             <Link
               to="/register"
-              onClick={() => setIsOpen(false)} // Close menu on click
+              onClick={() => setIsOpen(false)}
               className="block w-full text-center mt-4 bg-yellow-500 text-black px-6 py-3 rounded-full font-semibold hover:bg-yellow-400 transition"
             >
               Register Now

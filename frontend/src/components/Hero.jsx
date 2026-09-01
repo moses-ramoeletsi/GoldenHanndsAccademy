@@ -1,6 +1,7 @@
 import React from 'react'
+import { Link } from 'react-router-dom';
 
-const Hero = ({ setCurrentPage }) => {
+const Hero = () => {
   return (
     <div className="relative bg-gradient-to-r from-black via-gray-900 to-black text-white pt-32 pb-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -15,24 +16,25 @@ const Hero = ({ setCurrentPage }) => {
             Professional beauty training and premium salon services. Transform your passion into a career or treat yourself to luxury beauty treatments.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <button
-              onClick={() => setCurrentPage('Register')}
+            
+            <Link
+              to="/register"
               className="bg-yellow-500 text-black px-8 py-4 rounded-full font-semibold hover:bg-yellow-400 transition transform hover:scale-105"
             >
               Register Now
-            </button>
-            <button
-              onClick={() => setCurrentPage('Contact')}
+            </Link>
+            <Link
+              to="/services"
               className="bg-yellow-500 text-black px-8 py-4 rounded-full font-semibold hover:bg-yellow-400 transition transform hover:scale-105"
             >
               Book Appointment
-            </button>
-            <button
-              onClick={() => setCurrentPage('Courses')}
+            </Link>
+            <Link
+              to="/courses"
               className="border-2 border-yellow-500 text-yellow-500 px-8 py-4 rounded-full font-semibold hover:bg-yellow-500 hover:text-black transition transform hover:scale-105"
             >
               View Courses
-            </button>
+            </Link>
           </div>
         </div>
       </div>

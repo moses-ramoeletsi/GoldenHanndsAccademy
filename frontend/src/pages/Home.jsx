@@ -1,6 +1,8 @@
 import React from 'react'
 import { ChevronRight, Star, Award, Users, Clock } from 'lucide-react';
 import Hero from '../components/Hero';
+import { Link } from 'react-router-dom';
+
 const Home = ({ setCurrentPage }) => {
   const features = [
     { icon: Award, title: 'Expert Training', desc: 'Learn from industry professionals' },

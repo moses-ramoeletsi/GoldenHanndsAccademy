@@ -58,8 +58,8 @@ const Footer = ({ currentPage, setCurrentPage }) => {
             <ul className="space-y-2 text-gray-400">
               <li>Hair Styling</li>
               <li>Nail Services</li>
-              <li>Makeup</li>
-              <li>Facial Treatments</li>
+              {/* <li>Makeup</li>
+              <li>Facial Treatments</li> */}
             </ul>
           </div>
           
